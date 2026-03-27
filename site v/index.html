@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFix - Soluções em Tecnologia</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+<body>
+    <canvas id="matrixCanvas"></canvas>
+
+    <!-- Header -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-microchip"></i>
+            <span>TechFix</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#produtos">Produtos</a></li>
+            <li><a href="#video">Vídeo</a></li>
+            <li><a href="#contato">Contato</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="admin.html">Admin</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="glitch" data-text="TechFix">TechFix</h1>
+            <p class="typing">Soluções em tecnologia</p>
+            <div class="hero-buttons">
+                <a href="#produtos" class="btn btn-primary">
+                    <i class="fas fa-store"></i> Conheça nossos produtos
+                </a>
+                <a href="#contato" class="btn btn-outline">
+                    <i class="fas fa-headset"></i> Fale conosco
+                </a>
+            </div>
+        </div>
+        <div class="floating-icons">
+            <div class="float-card"><i class="fas fa-mobile-alt"></i></div>
+            <div class="float-card"><i class="fas fa-laptop"></i></div>
+            <div class="float-card"><i class="fas fa-headphones"></i></div>
+        </div>
+    </section>
+
+    <!-- Produtos Section com Carrossel -->
+    <section id="produtos" class="produtos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Produtos em <span class="highlight">Destaque</span></h2>
+                <p>Os melhores produtos com os melhores preços</p>
+            </div>
+
+            <div class="swiper products-slider">
+                <div class="swiper-wrapper" id="productsSlider">
+                    <!-- Produtos serão carregados via JS -->
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+
+            <div class="section-footer">
+                <a href="login.html" class="btn btn-outline">
+                    <i class="fas fa-shopping-cart"></i> Ver todos os produtos
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vídeo de Apresentação -->
+    <section id="video" class="video-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Conheça nossa <span class="highlight">loja</span></h2>
+                <p>Veja como trabalhamos e a qualidade dos nossos serviços</p>
+            </div>
+
+            <div class="video-container">
+                <video id="presentationVideo" controls poster="assets/images/video-poster.jpg">
+                    <source src="assets/videos/apresentacao.mp4" type="video/mp4">
+                    Seu navegador não suporta vídeos.
+                </video>
+                <div class="video-placeholder" id="videoPlaceholder">
+                    <i class="fas fa-play-circle"></i>
+                    <p>Clique para carregar o vídeo</p>
+                    <small>Ou faça upload na área admin</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="contato">
+        <div class="container">
+            <div class="section-header">
+                <h2>Entre em <span class="highlight">Contato</span></h2>
+                <p>Estamos prontos para atender você</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Informações de Contato -->
+                <div class="contact-info">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Endereço</h3>
+                        <p>Rua da Tecnologia, 123</p>
+                        <p>Centro - São Paulo/SP</p>
+                        <p>CEP: 01000-000</p>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Horário de Funcionamento</h3>
+                        <p><strong>Segunda a Sexta:</strong> 9h às 19h</p>
+                        <p><strong>Sábado:</strong> 9h às 13h</p>
+                        <p><strong>Domingo:</strong> Fechado</p>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h3>Telefone & WhatsApp</h3>
+                        <p><i class="fas fa-phone"></i> (11) 3333-3333</p>
+                        <p><i class="fab fa-whatsapp"></i> (11) 99999-9999</p>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>E-mail</h3>
+                        <p>contato@techfix.com.br</p>
+                        <p>vendas@techfix.com.br</p>
+                    </div>
+
+                    <div class="social-media">
+                        <h3>Redes Sociais</h3>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon instagram">
+                                <i class="fab fa-instagram"></i>
+                                <span>@techfix</span>
+                            </a>
+                            <a href="#" class="social-icon facebook">
+                                <i class="fab fa-facebook"></i>
+                                <span>/techfix</span>
+                            </a>
+                            <a href="#" class="social-icon whatsapp">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>(11) 99999-9999</span>
+                            </a>
+                            <a href="#" class="social-icon youtube">
+                                <i class="fab fa-youtube"></i>
+                                <span>@techfix</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário de Contato -->
+                <div class="contact-form">
+                    <h3>Envie uma mensagem</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" placeholder="Seu nome" required>
+                        </div>
+                        <div class="form-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" placeholder="Seu e-mail" required>
+                        </div>
+                        <div class="form-group">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" placeholder="Seu WhatsApp">
+                        </div>
+                        <div class="form-group">
+                            <i class="fas fa-comment"></i>
+                            <textarea rows="5" placeholder="Sua mensagem" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-paper-plane"></i> Enviar mensagem
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mapa -->
+    <section class="mapa">
+        <div class="container">
+            <div class="section-header">
+                <h2>Onde estamos <span class="highlight">localizados</span></h2>
+                <p>Venha nos visitar</p>
+            </div>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.0971562818853!2d-46.6358343!3d-23.564224!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59a5f2f0b0b1%3A0x2e5c8b5e5e5e5e5e!2sAv.%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" 
+                    width="100%" 
+                    height="400" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-microchip"></i>
+                        <span>TechFix</span>
+                    </div>
+                    <p>Sua loja de tecnologia e soluções digitais</p>
+                    <p>Qualidade e confiança em cada serviço</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#produtos">Produtos</a></li>
+                        <li><a href="#video">Vídeo</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                        <li><a href="login.html">Área do Cliente</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Receba novidades</h4>
+                    <form id="newsletterForm">
+                        <input type="email" placeholder="Seu e-mail">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechFix. Todos os direitos reservados. | Desenvolvido com <i class="fas fa-heart"></i> para você</p>
+            </div>
+        </div>
+        <!-- Modal do Carrinho -->
+<div id="cartModal" class="modal">
+    <div class="modal-content modal-cart">
+        <span class="close">&times;</span>
+        <div class="modal-header">
+            <i class="fas fa-shopping-cart"></i>
+            <h2>Seu Carrinho</h2>
+        </div>
+
+        <div class="cart-content">
+            <!-- Itens do Carrinho -->
+            <div class="cart-items-container">
+                <div class="cart-items-header">
+                    <span>Produto</span>
+                    <span>Quantidade</span>
+                    <span>Subtotal</span>
+                    <span></span>
+                </div>
+                <div id="cartItemsList" class="cart-items-list">
+                    <!-- Itens serão carregados via JS -->
+                </div>
+            </div>
+
+            <!-- Resumo do Pedido -->
+            <div class="cart-summary">
+                <h3>Resumo do Pedido</h3>
+                
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="cartSubtotal">R$ 0,00</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span>Frete:</span>
+                    <span id="cartFrete">R$ 0,00</span>
+                </div>
+                
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="cartTotal">R$ 0,00</span>
+                </div>
+
+                <!-- Cálculo de Frete -->
+                <div class="frete-calc">
+                    <h4>Calcular Frete</h4>
+                    <div class="frete-input-group">
+                        <input type="text" id="cepInput" placeholder="Digite seu CEP" maxlength="9">
+                        <button id="calcularFreteBtn" class="btn btn-outline btn-sm">
+                            <i class="fas fa-calculator"></i> Calcular
+                        </button>
+                    </div>
+                    <div id="freteMessage" class="frete-message"></div>
+                </div>
+
+                <!-- Cupom de Desconto -->
+                <div class="cupom-section">
+                    <h4>Cupom de Desconto</h4>
+                    <div class="cupom-input-group">
+                        <input type="text" id="cupomInput" placeholder="Digite seu cupom">
+                        <button id="aplicarCupomBtn" class="btn btn-outline btn-sm">
+                            <i class="fas fa-tag"></i> Aplicar
+                        </button>
+                    </div>
+                    <div id="cupomMessage" class="cupom-message"></div>
+                </div>
+
+                <button id="finalizarCompraBtn" class="btn btn-primary btn-block">
+                    <i class="fab fa-whatsapp"></i> Finalizar Compra
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Checkout (dados do cliente) -->
+<div id="checkoutModal" class="modal">
+    <div class="modal-content modal-small">
+        <span class="close">&times;</span>
+        <div class="modal-header">
+            <i class="fab fa-whatsapp"></i>
+            <h2>Finalizar Pedido</h2>
+        </div>
+        <form id="checkoutForm">
+            <div class="form-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="checkoutNome" placeholder="Seu nome completo" required>
+            </div>
+            <div class="form-group">
+                <i class="fab fa-whatsapp"></i>
+                <input type="tel" id="checkoutTelefone" placeholder="WhatsApp com DDD" required>
+            </div>
+            <div class="form-group">
+                <i class="fas fa-map-marker-alt"></i>
+                <input type="text" id="checkoutEndereco" placeholder="Endereço completo">
+            </div>
+            <div class="form-group">
+                <i class="fas fa-comment"></i>
+                <textarea id="checkoutObservacao" rows="3" placeholder="Observações (opcional)"></textarea>
+            </div>
+            
+            <div class="order-summary">
+                <h4>Resumo do Pedido</h4>
+                <div id="checkoutResumo"></div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block">
+                <i class="fab fa-whatsapp"></i> Enviar Pedido via WhatsApp
+            </button>
+        </form>
+    </div>
+</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFix - Área do Cliente</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <canvas id="matrixCanvas"></canvas>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-microchip"></i>
+            <span>TechFix</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html" class="active">Login</a></li>
+            <li><a href="admin.html">Admin</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Entrar</button>
+                <button class="tab-btn" data-tab="register">Cadastrar</button>
+            </div>
+
+            <!-- Formulário de Login -->
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="loginEmail" placeholder="E-mail" required>
+                    <span class="input-error" id="loginEmailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Senha" required>
+                    <button type="button" class="toggle-password" data-target="loginPassword">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <span class="input-error" id="loginPasswordError"></span>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Lembrar-me</span>
+                    </label>
+                    <a href="#" id="forgotPasswordLink" class="forgot-password">Esqueci minha senha</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i> Entrar
+                </button>
+
+                <div class="social-login">
+                    <p>ou continue com</p>
+                    <div class="social-buttons">
+                        <button type="button" class="social-btn google" onclick="socialLogin('google')">
+                            <i class="fab fa-google"></i>
+                        </button>
+                        <button type="button" class="social-btn facebook" onclick="socialLogin('facebook')">
+                            <i class="fab fa-facebook-f"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="loginMessage" class="auth-message"></div>
+            </form>
+
+            <!-- Formulário de Cadastro -->
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="regNome" placeholder="Nome completo" required>
+                    <span class="input-error" id="regNomeError"></span>
+                </div>
+
+                <div class="form-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="regEmail" placeholder="E-mail" required>
+                    <span class="input-error" id="regEmailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" id="regTelefone" placeholder="WhatsApp (11) 99999-9999" required>
+                    <span class="input-error" id="regTelefoneError"></span>
+                </div>
+
+                <div class="form-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="regSenha" placeholder="Senha" required>
+                    <button type="button" class="toggle-password" data-target="regSenha">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <div class="password-strength" id="passwordStrength">
+                        <div class="strength-bar"></div>
+                        <span class="strength-text"></span>
+                    </div>
+                    <span class="input-error" id="regSenhaError"></span>
+                </div>
+
+                <div class="form-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="regConfirmar" placeholder="Confirmar senha" required>
+                    <button type="button" class="toggle-password" data-target="regConfirmar">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <span class="input-error" id="regConfirmarError"></span>
+                </div>
+
+                <div class="form-group terms">
+                    <label class="checkbox">
+                        <input type="checkbox" id="acceptTerms" required>
+                        <span>Li e aceito os <a href="#" id="termsLink">Termos de Uso</a> e <a href="#" id="privacyLink">Política de Privacidade</a></span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-user-check"></i> Criar conta
+                </button>
+
+                <div id="registerMessage" class="auth-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Recuperar Senha -->
+    <div id="forgotPasswordModal" class="modal">
+        <div class="modal-content modal-small">
+            <span class="close">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-key"></i>
+                <h2>Recuperar Senha</h2>
+            </div>
+            <form id="forgotPasswordForm">
+                <div class="form-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="recoveryEmail" placeholder="Seu e-mail" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-paper-plane"></i> Enviar link de recuperação
+                </button>
+                <div id="recoveryMessage" class="auth-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Perfil do Usuário -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content modal-medium">
+            <span class="close">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-user-circle"></i>
+                <h2>Meu Perfil</h2>
+            </div>
+            <form id="profileForm">
+                <div class="form-group">
+                    <label>Nome completo</label>
+                    <input type="text" id="profileNome" required>
+                </div>
+                <div class="form-group">
+                    <label>E-mail</label>
+                    <input type="email" id="profileEmail" readonly disabled>
+                </div>
+                <div class="form-group">
+                    <label>WhatsApp</label>
+                    <input type="tel" id="profileTelefone" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-save"></i> Salvar alterações
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Histórico de Pedidos -->
+    <div id="ordersModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-box"></i>
+                <h2>Meus Pedidos</h2>
+            </div>
+            <div id="ordersList" class="orders-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
